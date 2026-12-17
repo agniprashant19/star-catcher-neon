@@ -1,0 +1,9 @@
+FROM php:8.4-apache
+
+RUN docker-php-ext-install pdo pdo_mysql
+
+WORKDIR /var/www/html
+COPY index.php style.css script.js config.php save_score.php leaderboard.php database.sql README.md report.html ./
+
+EXPOSE 80
+CMD ["sh", "-c", "PORT=${PORT:-80}; sed -i \"s/Listen 80/Listen $PORT/g; s/:80/:$PORT/g\" /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf && exec apache2-foreground"]
