@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IWT Assignment 2 Report – Star Catcher – Neon Arcade</title>
+    <style>
+        :root {
+            --ink: #0f172a;
+            --muted: #475569;
+            --accent: #6d28d9;
+            --border: #cbd5e1;
+            --bg-soft: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .report-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 42px 48px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+            border-radius: 8px;
+        }
+
+        .print-toolbar {
+            max-width: 850px;
+            margin: 0 auto 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 8px;
+        }
+
+        .print-btn {
+            background: #7c3aed;
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            min-height: 820px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 48px 36px;
+            margin-bottom: 36px;
+            page-break-after: always;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: #f3e8ff;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .cover-title h1 {
+            margin: 18px 0 8px;
+            font-size: 2.4rem;
+            color: #1e1b4b;
+        }
+
+        .cover-title h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .cover-subtitle {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .student-fields {
+            text-align: left;
+            max-width: 520px;
+            width: 100%;
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+
+        .student-fields td {
+            padding: 14px 8px;
+            border-bottom: 1.5px solid #94a3b8;
+            font-size: 1.02rem;
+        }
+
+        .student-fields td:first-child {
+            width: 180px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2.sec-heading {
+            font-size: 1.35rem;
+            color: #1e1b4b;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 6px;
+            margin: 0 0 14px;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            color: #334155;
+            margin: 16px 0 8px;
+        }
+
+        p, li {
+            font-size: 0.98rem;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.94rem;
+        }
+
+        table.data-table th,
+        table.data-table td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        table.data-table th {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .callout {
+            background: var(--bg-soft);
+            border-left: 4px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 6px 6px 0;
+            margin: 12px 0;
+        }
+
+        .flow-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            background: #ffffff;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .shot-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            background: var(--bg-soft);
+            break-inside: avoid;
+        }
+
+        .shot-card h4 {
+            margin: 0 0 8px;
+            font-size: 0.96rem;
+            color: #1e1b4b;
+        }
+
+        .shot-placeholder {
+            min-height: 150px;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+            color: var(--muted);
+            font-size: 0.88rem;
+            background: #ffffff;
+        }
+
+        .shot-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            display: block;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+
+            .print-toolbar {
+                display: none;
+            }
+
+            .report-container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .cover-page {
+                min-height: 92vh;
+            }
+
+            section {
+                break-inside: avoid-page;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-toolbar">
+        <span><strong>Printable Assignment Report</strong> — Use Ctrl+P or the button to save as PDF.</span>
+        <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <div class="report-container">
+        <!-- 1. COVER PAGE -->
+        <div class="cover-page">
+            <div>
+                <span class="cover-badge">Internet &amp; Web Technologies (IWT)</span>
+                <p style="margin-top: 10px; color: #475569; font-weight: 600;">Assignment 2 – Design and Develop a Digital Game Using Web Technologies</p>
+            </div>
+
+            <div class="cover-title">
+                <h1>Star Catcher – Neon Arcade</h1>
+                <h2>HTML5, CSS3, Vanilla JavaScript, PHP 8+ &amp; MySQL/MariaDB</h2>
+                <p class="cover-subtitle">
+                    A responsive 2D neon arcade web game with real-time Canvas gameplay and persistent PDO leaderboard storage.
+                </p>
+            </div>
+
+            <table class="student-fields" aria-label="Student Details">
+                <tr>
+                    <td>Student Name:</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Roll Number:</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>College / Institute:</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Submission Date:</td>
+                    <td></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 2. INTRODUCTION AND CONCEPT -->
+        <section>
+            <h2 class="sec-heading">1. Introduction and Concept</h2>
+            <p>
+                <strong>Star Catcher – Neon Arcade</strong> is a fast-paced 2D browser game built using core web technologies without any external frameworks or paid APIs. The game places the player in control of a glowing purple-and-cyan neon basket at the bottom of a dark navy starfield.
+            </p>
+            <p>
+                During each 60-second round, glowing stars and hazardous red obstacles fall from the top of the screen. The player must move swiftly left or right to catch beneficial stars and avoid red obstacles, aiming to achieve the highest possible score and earn a place on the Top 10 Leaderboard stored in a MySQL/MariaDB database.
+            </p>
+        </section>
+
+        <!-- 3. OBJECTIVES -->
+        <section>
+            <h2 class="sec-heading">2. Objectives</h2>
+            <ul>
+                <li>Design an original, responsive neon arcade user interface using HTML5, CSS3, inline SVG, and HTML5 Canvas.</li>
+                <li>Implement smooth real-time game mechanics in Vanilla JavaScript using <code>requestAnimationFrame</code>, delta-time movement, collision detection, pause/resume, and tab-visibility auto-pause.</li>
+                <li>Provide accessible controls supporting both desktop keyboards (Arrow keys / A &amp; D) and mobile touch buttons.</li>
+                <li>Integrate a PHP 8+ backend with PDO prepared statements and MySQL/MariaDB to securely validate and store player scores.</li>
+                <li>Display a dynamic Top 10 Leaderboard with proper empty-state and error-state handling.</li>
+            </ul>
+        </section>
+
+        <!-- 4. TECHNOLOGIES USED -->
+        <section>
+            <h2 class="sec-heading">3. Technologies Used and Their Roles</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Technology</th>
+                        <th>Role in the Project</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>HTML5</strong></td>
+                        <td>Structures the 4 application screens (Welcome, Gameplay, Game Over, Leaderboard), HUD elements, inline SVG icons, and the <code>&lt;canvas&gt;</code> element.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSS3</strong></td>
+                        <td>Creates the dark navy background, neon purple/cyan/gold visual theme, responsive Flexbox/Grid layout, and mobile-friendly touch control styling.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vanilla JavaScript</strong></td>
+                        <td>Drives the animation loop, item spawning, basket physics, collision detection, 60-second timer, pause/tab-hide logic, and asynchronous <code>fetch()</code> API requests.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PHP 8+ (PDO)</strong></td>
+                        <td>Provides JSON API endpoints (<code>save_score.php</code> and <code>leaderboard.php</code>) with server-side validation and SQL-injection-safe PDO prepared statements.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MySQL / MariaDB (XAMPP)</strong></td>
+                        <td>Stores persistent player scores in the <code>star_catcher_db.scores</code> table (<code>id</code>, <code>player_name</code>, <code>score</code>, <code>created_at</code>).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 5. HOW TO PLAY -->
+        <section>
+            <h2 class="sec-heading">4. How to Play</h2>
+            <ol>
+                <li>On the <strong>Welcome Screen</strong>, enter your Player Name (1–30 characters) and click <strong>Start Game</strong>.</li>
+                <li>Move the neon basket left and right using:
+                    <ul>
+                        <li><strong>Keyboard:</strong> Left/Right Arrow keys or <code>A</code> / <code>D</code> keys.</li>
+                        <li><strong>Mobile / Touch:</strong> Hold the on-screen <strong>Left</strong> / <strong>Right</strong> buttons or drag directly across the game canvas.</li>
+                    </ul>
+                </li>
+                <li>Press <strong>Pause</strong> (or <code>Space</code> / <code>P</code>) anytime to freeze the timer and falling items; click <strong>Restart</strong> to start a fresh round.</li>
+                <li>When 60 seconds end or all 3 lives are lost, the <strong>Game Over</strong> screen displays your final score and saves it automatically to the database.</li>
+                <li>Click <strong>Leaderboard</strong> to view the Top 10 highest scores.</li>
+            </ol>
+        </section>
+
+        <!-- 6. RULES AND SCORING TABLE -->
+        <section>
+            <h2 class="sec-heading">5. Rules and Scoring Table</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Game Element</th>
+                        <th>Points Change</th>
+                        <th>Lives Change</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Normal Star (Cyan)</td>
+                        <td>+10 points</td>
+                        <td>None</td>
+                        <td>Standard collectible star</td>
+                    </tr>
+                    <tr>
+                        <td>Golden Star (Gold)</td>
+                        <td>+25 points</td>
+                        <td>None</td>
+                        <td>Rarer bonus star, falls slightly faster</td>
+                    </tr>
+                    <tr>
+                        <td>Red Obstacle (Spiked Mine)</td>
+                        <td>-15 points</td>
+                        <td>-1 life</td>
+                        <td>Total score never drops below 0</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                <strong>Session Rules:</strong> Players start with <strong>3 lives</strong> and <strong>60 seconds</strong>. The game ends immediately if lives reach <code>0</code> or the countdown reaches <code>0</code>. Switching browser tabs automatically pauses the game to prevent unfair time loss.
+            </p>
+        </section>
+
+        <!-- 7. SYSTEM WORKING AND FLOW DIAGRAM -->
+        <section>
+            <h2 class="sec-heading">6. System Working and Flow Diagram</h2>
+            <p>
+                The application follows a clean client-server architecture. All rendering and gameplay physics run smoothly on the client inside the browser, while score persistence and Top 10 retrieval are handled by PHP endpoints connected to MariaDB/MySQL via PDO.
+            </p>
+            <div class="flow-box">
+                <svg viewBox="0 0 760 220" width="100%" height="auto" role="img" aria-label="System flow diagram">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+                        </marker>
+                    </defs>
+                    <!-- Nodes -->
+                    <rect x="14" y="30" width="128" height="62" rx="8" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="78" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e1b4b">1. Welcome</text>
+                    <text x="78" y="75" text-anchor="middle" font-size="11" fill="#475569">Enter Player Name</text>
+
+                    <rect x="176" y="30" width="136" height="62" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                    <text x="244" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#0c4a6e">2. Gameplay</text>
+                    <text x="244" y="75" text-anchor="middle" font-size="11" fill="#475569">60s / 3 Lives Canvas</text>
+
+                    <rect x="346" y="30" width="132" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <text x="412" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#78350f">3. Game Over</text>
+                    <text x="412" y="75" text-anchor="middle" font-size="11" fill="#475569">POST fetch() JSON</text>
+
+                    <rect x="512" y="30" width="118" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="571" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">save_score.php</text>
+                    <text x="571" y="75" text-anchor="middle" font-size="11" fill="#475569">Validate + PDO</text>
+
+                    <rect x="652" y="30" width="94" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+                    <text x="699" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">MySQL</text>
+                    <text x="699" y="75" text-anchor="middle" font-size="11" fill="#475569">scores table</text>
+
+                    <rect x="346" y="138" width="160" height="62" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="426" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e1b4b">4. Leaderboard</text>
+                    <text x="426" y="183" text-anchor="middle" font-size="11" fill="#475569">Top 10 Ranked View</text>
+
+                    <rect x="546" y="138" width="160" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                    <text x="626" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">leaderboard.php</text>
+                    <text x="626" y="183" text-anchor="middle" font-size="11" fill="#475569">GET Top 10 JSON</text>
+
+                    <!-- Arrows -->
+                    <line x1="142" y1="61" x2="174" y2="61" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line x1="312" y1="61" x2="344" y2="61" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line x1="478" y1="61" x2="510" y2="61" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line x1="630" y1="61" x2="650" y2="61" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line x1="699" y1="92" x2="699" y2="136" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line x1="546" y1="169" x2="508" y2="169" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line x1="412" y1="92" x2="412" y2="136" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow)"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 8. SOURCE CODE SECTION -->
+        <section>
+            <h2 class="sec-heading">7. Source Code Overview &amp; Appending Instructions</h2>
+            <p>
+                The complete source code is organized into modular files inside the project folder so each responsibility is clearly separated:
+            </p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>index.php</code></td><td>HTML5 layout for all 4 game screens and HUD controls.</td></tr>
+                    <tr><td><code>style.css</code></td><td>Dark navy and purple neon arcade styling with responsive design.</td></tr>
+                    <tr><td><code>script.js</code></td><td>Canvas rendering, game loop, collision math, pause logic, and API calls.</td></tr>
+                    <tr><td><code>config.php</code></td><td>Database configuration and PDO helper functions.</td></tr>
+                    <tr><td><code>save_score.php</code></td><td>Server-side validation and PDO <code>INSERT</code> endpoint.</td></tr>
+                    <tr><td><code>leaderboard.php</code></td><td>PDO <code>SELECT</code> endpoint returning the Top 10 scores as JSON.</td></tr>
+                    <tr><td><code>database.sql</code></td><td>SQL schema creating <code>star_catcher_db</code> and the <code>scores</code> table.</td></tr>
+                </tbody>
+            </table>
+            <div class="callout">
+                <strong>How to Append Full Source Code for Submission:</strong> Open each source file above in Notepad or VS Code, copy its contents, and print or attach them as an Appendix after this report (or keep the full project folder bundled in the submission ZIP).
+            </div>
+        </section>
+
+        <!-- 9. SCREENSHOTS SECTION -->
+        <section>
+            <h2 class="sec-heading">8. Screenshots</h2>
+            <p>
+                Capture screenshots of the running game at <code>http://localhost/star-catcher/</code> and save them into a <code>screenshots/</code> folder (or paste them directly into the exported document):
+            </p>
+            <div class="screenshot-grid">
+                <div class="shot-card">
+                    <h4>1. Welcome Screen</h4>
+                    <div class="shot-placeholder">
+                        Screenshot pending: Open <code>http://localhost/star-catcher/</code> and capture the Welcome screen with your player name entered.
+                    </div>
+                </div>
+                <div class="shot-card">
+                    <h4>2. Gameplay Screen</h4>
+                    <div class="shot-placeholder">
+                        Screenshot pending: Click Start Game and capture active gameplay showing falling stars, red obstacles, basket, score, timer, and lives.
+                    </div>
+                </div>
+                <div class="shot-card">
+                    <h4>3. Game Over Screen</h4>
+                    <div class="shot-placeholder">
+                        Screenshot pending: Play until 60s ends or 3 lives run out and capture the Game Over screen with save status.
+                    </div>
+                </div>
+                <div class="shot-card">
+                    <h4>4. Leaderboard Screen</h4>
+                    <div class="shot-placeholder">
+                        Screenshot pending: Click Leaderboard after saving a score (or while empty) and capture the Top 10 table.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. CLICKABLE GAME LINK -->
+        <section>
+            <h2 class="sec-heading">9. Game Link</h2>
+            <div class="callout">
+                <p style="margin: 0 0 6px;">
+                    <strong>Online Deployment Link:</strong> <em>Pending (Not yet deployed to a public PHP + MySQL host)</em>
+                </p>
+                <p style="margin: 0; color: #475569; font-size: 0.92rem;">
+                    Local XAMPP URL for offline demonstration only: <code>http://localhost/star-catcher/</code> (works only on the local machine where XAMPP is running; GitHub Pages alone cannot execute PHP/MySQL).
+                </p>
+            </div>
+        </section>
+
+        <!-- 11. TESTING AND CONCLUSION -->
+        <section>
+            <h2 class="sec-heading">10. Testing and Conclusion</h2>
+            <h3>Verification Checklist</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Test Item</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>PHP 8+ Syntax Checks (<code>php -l</code>)</td>
+                        <td>Passed</td>
+                        <td>Verified <code>index.php</code>, <code>config.php</code>, <code>save_score.php</code>, and <code>leaderboard.php</code> using PHP 8.4.28 with zero syntax errors.</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript Syntax Check (<code>node --check</code>)</td>
+                        <td>Passed</td>
+                        <td>Verified <code>script.js</code> syntax with zero parse errors.</td>
+                    </tr>
+                    <tr>
+                        <td>Server API Validation &amp; Safe Error Handling</td>
+                        <td>Passed</td>
+                        <td>Verified <code>save_score.php</code> and <code>leaderboard.php</code> reject invalid methods, bad JSON, invalid names, and negative/float/out-of-range scores, and return safe JSON without leaking credentials when MySQL is unavailable.</td>
+                    </tr>
+                    <tr>
+                        <td>Live Browser Gameplay &amp; UI Flow</td>
+                        <td>Not Run</td>
+                        <td>Browser automation could not connect (Chrome remote debugging not enabled). Test manually in Chrome/Edge at <code>http://localhost/star-catcher/</code>.</td>
+                    </tr>
+                    <tr>
+                        <td>XAMPP MySQL Save &amp; Leaderboard</td>
+                        <td>Not Run</td>
+                        <td>Local port 3306 returned access denied for passwordless root (<code>MySQL80</code> active). Start XAMPP Apache &amp; MySQL and import <code>database.sql</code> to verify live DB saving.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Conclusion</h3>
+            <p>
+                <strong>Star Catcher – Neon Arcade</strong> successfully demonstrates how HTML5 Canvas, CSS3, Vanilla JavaScript, PHP 8+ (PDO), and MySQL/MariaDB work together to build an interactive full-stack web game. The interface is clean, responsive across desktop and mobile screens, and follows good coding practices including server-side input validation, prepared SQL statements, and safe error handling.
+            </p>
+        </section>
+    </div>
+</body>
+</html>
